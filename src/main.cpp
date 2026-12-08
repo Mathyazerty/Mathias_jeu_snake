@@ -3,6 +3,8 @@
 #include "snake.hpp"
 #include "random.hpp"
 #include "position.hpp"
+#include<thread>
+#include<chrono>
 
 Position spawn_food(const Grille& grille, const Snake& snake)
 {
@@ -92,35 +94,6 @@ int main()
     Position food = spawn_food(g1, s1);
     moveSnake(s1);
     draw(g1, s1, food);
-
-    
-    
-
-    //verification si le snake est mort ou vivant
-
-    bool gameOver{false};
-    if (g1.murOuPas(s1.body[0]))
-    {
-        gameOver = true;
-    }
-    for (auto i = s1.body.size(); i > 1; --i)
-    {
-        if (s1.body[0].x == s1.body[i - 1].x && s1.body[0].y == s1.body[i - 1].y)
-        {
-            gameOver = true;
-        }
-    }
-
-    if (gameOver == true)
-    {
-        std::cout << "Le snake est mort" << '\n';
-    }
-    else
-    {
-        std::cout << "Le snake est vivant" << '\n';
-    }
-
-    
     
     if (s1.body[0].x == food.x && s1.body[0].y == food.y)
     {
@@ -135,7 +108,34 @@ int main()
     {
         std::cout << "Le snake n'a pas mangé la nourriture" << '\n';
     }
-    
+
+    bool gameOver{false};
+    while (gameOver == false)
+    {
+        moveSnake(s1);
+        draw(g1, s1, food);
+        //verification si le snake est mort ou vivant
+        if (g1.murOuPas(s1.body[0]))
+        {
+            gameOver = true;
+        }
+        for (auto i = s1.body.size(); i > 1; --i)
+        {
+            if (s1.body[0].x == s1.body[i - 1].x && s1.body[0].y == s1.body[i - 1].y)
+            {
+                gameOver = true;
+            }
+        }
+
+        if (gameOver == true)
+        {
+            std::cout << "Le snake est mort" << '\n';
+            std::cout << "Le score du snake est de : " << s1.score << '\n';
+        }
+        
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+        
+    }
     
 
     
