@@ -31,39 +31,45 @@ Position spawn_food(const Grille& grille, const Snake& snake)
 
 void draw(Grille& grille, const Snake& snake, const Position& food)
 {
+
+    
     for (int y = 0; y < grille.height; ++y)
     {
         for (int x = 0; x < grille.width; ++x)
         {
-            if (grille.murOuPas(Position{x, y}))
+
+            bool corpsIci{false};
+
+            for (int i = 1; i < snake.body.size(); ++i)
+            {
+                if (snake.body[i].x == x && snake.body[i].y == y)
+                {
+                    corpsIci = true;
+                }
+            }
+
+            if (grille.murOuPas(Position{x, y}) == true)
             {
                 std::cout << '#';
             }
+            else if(snake.body[0].x == x && snake.body[0].y == y)
+            {
+                std::cout << '8';
+            }
+            else if(corpsIci == true)
+            {
+                std::cout << '0';
+            }
+
+            else if(food.x == x && food.y == y)
+            {
+                std::cout << '@';
+
+            }
             else
             {
-                std::cout << '.';
+                std::cout << ' ';
             }
-            // //afficher corp et tete du snake
-            // for (int i = 1; i < snake.body.size(); ++i)
-            // {
-            //     if (snake.body[0].x == x && snake.body[0].y == y)
-            //     {
-            //         std::cout << '8';
-            //     }
-
-            //     if (snake.body[i].x == x && snake.body[i].y == y)
-            //     {
-            //         std::cout << '0';
-            //     }
-                
-            // }
-            
-
-            // if (food.x == x && food.y == y)
-            // {
-            //     std::cout << '@';
-            // }
-
         }
         std::cout << '\n';
         
