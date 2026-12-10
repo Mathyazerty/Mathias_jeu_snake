@@ -81,15 +81,6 @@ void draw(Grille& grille, const Snake& snake, const Position& food)
 
 int main()
 {   
-    terminal_ctrl::RawModeGuard raw_mode {};
-    terminal_ctrl::save_default_attributes();
-
-    // Cache le curseur pour éviter les clignotements pendant le redessin.
-    terminal_ctrl::set_cursor_visibility(false);
-
-    terminal_ctrl::restore_default_attributes();
-    // Restaure le curseur et efface l'écran avant de quitter
-    terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
     
     Position positionDep{3, 3};
@@ -101,9 +92,11 @@ int main()
         std::cout << "Choix 2 : Moyen (20x20)" << '\n';
         std::cout << "Choix 3 : Grand (30x20)" << '\n';
         std::cin >> choix;
-        std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+        
        
     } while (choix < 1 || choix > 3);
+    std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+    terminal_ctrl::clear_screen();
 
     if (choix == 1)
     {
@@ -117,7 +110,11 @@ int main()
     {
         g1 = {30, 20};
     }
-    
+    terminal_ctrl::RawModeGuard raw_mode {};
+    terminal_ctrl::save_default_attributes();
+
+    // Cache le curseur pour éviter les clignotements pendant le redessin.
+    terminal_ctrl::set_cursor_visibility(false);
 
     Snake s1 ={positionDep, Direction::Right, 0};
     s1.body.push_back(Position{2, 3});
@@ -156,14 +153,11 @@ int main()
         {
         s1.score += 1;
         s1.body.push_back(ancienneQueue);
-        std::cout << "Le snake a mangé la nourriture" << '\n';
-        std::cout << "Le score du snake est de : " << s1.score << '\n';
-        std::cout << s1.body.size() << '\n';
         food = spawn_food(g1, s1);
         }
     
         moveSnake(s1);
-        terminal_ctrl::clear_screen();
+        
         terminal_ctrl::set_cursor_position(1, 1);
         draw(g1, s1, food);
 
@@ -180,13 +174,19 @@ int main()
             }
         }
 
-        if (gameOver == true)
+        
+        
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+    
+        
+    }
+    if (gameOver == true)
         {
             std::cout << "Le snake est mort" << '\n';
             std::cout << "Le score du snake est de : " << s1.score << '\n';
         }
-        
-        std::this_thread::sleep_for(std::chrono::milliseconds(150));
-        
-    }
+    terminal_ctrl::restore_default_attributes();
+    // Restaure le curseur et efface l'écran avant de quitter
+    terminal_ctrl::set_cursor_visibility(true);
+
 }
