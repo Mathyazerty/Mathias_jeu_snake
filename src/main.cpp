@@ -6,6 +6,8 @@
 #include<thread>
 #include<chrono>
 
+#include <terminal_ctrl.hpp>
+
 Position spawn_food(const Grille& grille, const Snake& snake)
 {
     int food_spawnX{};
@@ -17,7 +19,6 @@ Position spawn_food(const Grille& grille, const Snake& snake)
         food_spawnY = random_int(1, grille.height - 1);
 
         nourritureOccupee = false;
-
         for (int i = 0; i < snake.body.size(); ++i)
         {
             if (food_spawnX == snake.body[i].x && food_spawnY == snake.body[i].y)
@@ -34,7 +35,6 @@ Position spawn_food(const Grille& grille, const Snake& snake)
 void draw(Grille& grille, const Snake& snake, const Position& food)
 {
 
-    
     for (int y = 0; y < grille.height; ++y)
     {
         for (int x = 0; x < grille.width; ++x)
@@ -81,10 +81,44 @@ void draw(Grille& grille, const Snake& snake, const Position& food)
 
 int main()
 {   
+    terminal_ctrl::RawModeGuard raw_mode {};
+    terminal_ctrl::save_default_attributes();
+
+    // Cache le curseur pour éviter les clignotements pendant le redessin.
+    terminal_ctrl::set_cursor_visibility(false);
+
+    terminal_ctrl::restore_default_attributes();
+    // Restaure le curseur et efface l'écran avant de quitter
+    terminal_ctrl::set_cursor_visibility(true);
+    terminal_ctrl::clear_screen();
     
-    //initialisation de variable
     Position positionDep{3, 3};
-    Grille g1 ={30,7};
+    Grille g1 ={0,0};
+
+    int choix{};
+    do {
+        std::cout << "Choix 1 : Petit (15x15)" << '\n';
+        std::cout << "Choix 2 : Moyen (20x20)" << '\n';
+        std::cout << "Choix 3 : Grand (30x20)" << '\n';
+        std::cin >> choix;
+        std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+       
+    } while (choix < 1 || choix > 3);
+
+    if (choix == 1)
+    {
+        g1 = {15, 15};
+    }
+    else if (choix == 2)
+    {
+        g1 = {20, 20};
+    }
+    else
+    {
+        g1 = {30, 20};
+    }
+    
+
     Snake s1 ={positionDep, Direction::Right, 0};
     s1.body.push_back(Position{2, 3});
     s1.body.push_back(Position{1, 3});
@@ -92,10 +126,12 @@ int main()
 
     Position ancienneQueue = s1.body[s1.body.size() - 1];
     Position food = spawn_food(g1, s1);
-    moveSnake(s1);
-    draw(g1, s1, food);
     
-    if (s1.body[0].x == food.x && s1.body[0].y == food.y)
+ 
+    bool gameOver{false};
+    while (gameOver == false)
+    {
+        if (s1.body[0].x == food.x && s1.body[0].y == food.y)
     {
         s1.score += 1;
         s1.body.push_back(ancienneQueue);
@@ -104,16 +140,10 @@ int main()
         std::cout << s1.body.size() << '\n';
         food = spawn_food(g1, s1);
     }
-    else
-    {
-        std::cout << "Le snake n'a pas mangé la nourriture" << '\n';
-    }
-
-    bool gameOver{false};
-    while (gameOver == false)
-    {
+    
         moveSnake(s1);
         draw(g1, s1, food);
+
         //verification si le snake est mort ou vivant
         if (g1.murOuPas(s1.body[0]))
         {
@@ -136,10 +166,6 @@ int main()
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
         
     }
-    
-
-    
-
     //Grille g1 ={8,6};
 
 
