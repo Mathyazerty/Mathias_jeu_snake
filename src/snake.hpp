@@ -25,10 +25,10 @@ void moveSnake(Snake& snake)
     switch (snake.direction)
     {
     case Direction::Up:
-        snake.body[0].y += 1;
+        snake.body[0].y -= 1;
         break;
     case Direction::Down:
-        snake.body[0].y -= 1;
+        snake.body[0].y += 1;
         break;
     case Direction::Right:
         snake.body[0].x += 1;

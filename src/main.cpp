@@ -131,17 +131,40 @@ int main()
     bool gameOver{false};
     while (gameOver == false)
     {
+        while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
+            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+                gameOver = true;
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                s1.direction = Direction::Up;
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                s1.direction = Direction::Down;
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                s1.direction = Direction::Left;
+            }
+            if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                s1.direction = Direction::Right;
+            }
+        }
+        
+
+
+
         if (s1.body[0].x == food.x && s1.body[0].y == food.y)
-    {
+        {
         s1.score += 1;
         s1.body.push_back(ancienneQueue);
         std::cout << "Le snake a mangé la nourriture" << '\n';
         std::cout << "Le score du snake est de : " << s1.score << '\n';
         std::cout << s1.body.size() << '\n';
         food = spawn_food(g1, s1);
-    }
+        }
     
         moveSnake(s1);
+        terminal_ctrl::clear_screen();
+        terminal_ctrl::set_cursor_position(1, 1);
         draw(g1, s1, food);
 
         //verification si le snake est mort ou vivant
@@ -166,32 +189,4 @@ int main()
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
         
     }
-    //Grille g1 ={8,6};
-
-
-    //Test pour voir si le snake est bien initialisé
-    // std::cout << s1.body.size() << '\n';
-    // std::cout << s1.body[0].x << '\n';
-    // std::cout << s1.body[0].y << '\n';
-    
-
-    //Test pour voir si dedans ou dehors de la grille
-    // Position dedans{3, 2};
-    // Position bord{0, 3};
-    // Position dehors{-1, 3};
-
-    // std::cout << std::boolalpha;
-    // std::cout << g1.murOuPas(dedans) << '\n';
-    // std::cout << g1.murOuPas(bord) << '\n';
-    // std::cout << g1.murOuPas(dehors) << '\n';
-
-    //location du corps du snake
-    // std::cout << s1.body[0].x << '\n';
-    // std::cout << s1.body[0].y << '\n';
-
-    // std::cout << s1.body[1].x << '\n';
-    // std::cout << s1.body[1].y << '\n';
-    // std::cout << s1.body[2].x << '\n';
-    // std::cout << s1.body[2].y << '\n';
-
 }
