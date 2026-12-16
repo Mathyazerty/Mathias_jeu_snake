@@ -88,6 +88,7 @@ int main()
 
     int choix{};
     do {
+        std::cout << "Choisissez votre taille de grille"<< '\n';
         std::cout << "Choix 1 : Petit (15x15)" << '\n';
         std::cout << "Choix 2 : Moyen (20x20)" << '\n';
         std::cout << "Choix 3 : Grand (30x20)" << '\n';
@@ -110,6 +111,11 @@ int main()
     {
         g1 = {30, 20};
     }
+
+    
+
+
+    terminal_ctrl::clear_screen();
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
 
@@ -119,7 +125,18 @@ int main()
     Snake s1 ={positionDep, Direction::Right, 0};
     s1.body.push_back(Position{2, 3});
     s1.body.push_back(Position{1, 3});
-    
+
+    int choixtouches{};
+    do {
+        std::cout << "Choisissez vos touches directionnelles :"<< '\n';
+        std::cout << "Choix 1 : fleches directionelles" << '\n';
+        std::cout << "Choix 2 : WASD" << '\n';
+        std::cout << "Choix 3 : ZQSD" << '\n';
+        std::cin >> choixtouches;
+        
+       
+    } while (choixtouches < 1 || choixtouches > 3);
+    std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
 
     Position ancienneQueue = s1.body[s1.body.size() - 1];
     Position food = spawn_food(g1, s1);
@@ -132,23 +149,56 @@ int main()
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 gameOver = true;
             }
-            if (*key == terminal_ctrl::KeyCode::KEY_UP) {
-                s1.direction = Direction::Up;
-            }
-            if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
-                s1.direction = Direction::Down;
-            }
-            if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
-                s1.direction = Direction::Left;
-            }
-            if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
-                s1.direction = Direction::Right;
+            else{
+                
+                if (choixtouches == 1)
+                {
+                    if (*key == terminal_ctrl::KeyCode::KEY_UP) {
+                        s1.direction = Direction::Up;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_DOWN) {
+                        s1.direction = Direction::Down;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_LEFT) {
+                        s1.direction = Direction::Left;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_RIGHT) {
+                        s1.direction = Direction::Right;
+                    }
+                }
+                else if (choixtouches == 2)
+                {
+                    if (*key == terminal_ctrl::KeyCode::KEY_w) {
+                        s1.direction = Direction::Up;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_s) {
+                        s1.direction = Direction::Down;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_a) {
+                        s1.direction = Direction::Left;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_d) {
+                        s1.direction = Direction::Right;
+                    }
+                }
+                else
+                {
+                    if (*key == terminal_ctrl::KeyCode::KEY_z) {
+                        s1.direction = Direction::Up;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_q) {
+                        s1.direction = Direction::Left;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_s) {
+                        s1.direction = Direction::Down;
+                    }
+                    if (*key == terminal_ctrl::KeyCode::KEY_d) {
+                        s1.direction = Direction::Right;
+                    }
+                }
             }
         }
         
-
-
-
         if (s1.body[0].x == food.x && s1.body[0].y == food.y)
         {
         s1.score += 1;
