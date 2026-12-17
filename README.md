@@ -7,8 +7,8 @@
 
 Pour compiler et exécuter le projet il faut:
 
--CMake (version 3.26 minimum).
--Un compilateur compatible avec le C++20.
+-CMake (version 3.26 minimum).<br>
+-Un compilateur compatible avec le C++20.<br>
 -Git, pour récupérer la bibliothèque 'terminal_ctrl'
 
 ## Organisation du code
@@ -34,6 +34,9 @@ Pour cela, les touches sont converties en une valeur de type 'Direction', utilis
 
 ### Bouton pause
 L'utilisateur a la possibilité de mettre son jeu en pause en utilisant la touche p qui va afficher un message pour lui dire si il est en pause ou non.
+
+## Vitesse augmentant graduellement
+Dès que le score va augmenter le jeu va s'accèlérer, jusqu'à atteindre une vitesse maximale de 40.
 
 
 ## Difficultés rencontrées et solutions

@@ -96,7 +96,12 @@ int main()
         
        
     } while (choix < 1 || choix > 3);
-    std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+
+    if (choix < 1 || choix > 3)
+    {
+        std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+    }
+   
     terminal_ctrl::clear_screen();
 
     if (choix == 1)
@@ -112,10 +117,6 @@ int main()
         g1 = {30, 20};
     }
 
-    
-
-
-    
 
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
@@ -134,13 +135,17 @@ int main()
         
        
     } while (choixtouches < 1 || choixtouches > 3);
-    std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+    
+    if (choix < 1 || choix > 3)
+    {
+        std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
+    }
 
     terminal_ctrl::clear_screen();
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
 
-    Position ancienneQueue = s1.body[s1.body.size() - 1];
+    
     Position food = spawn_food(g1, s1);
     
  
@@ -207,6 +212,8 @@ int main()
             }
         }
         if (!pause){   
+            Position ancienneQueue = s1.body[s1.body.size() - 1];
+            moveSnake(s1);
             if (s1.body[0].x == food.x && s1.body[0].y == food.y)
             {
             s1.score += 1;
@@ -214,7 +221,6 @@ int main()
             food = spawn_food(g1, s1);
             }
         
-            moveSnake(s1);
 
             if (g1.murOuPas(s1.body[0]))
             {
@@ -234,13 +240,20 @@ int main()
         
         terminal_ctrl::set_cursor_position(1, 1);
         draw(g1, s1, food);
-        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+
+        int vitessevar{150 - s1.score * 10};
+        if (vitessevar < 40)
+        {
+            vitessevar = 40;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(vitessevar));
+
         if (pause)
         {
-            std::cout << "Jeu en pause, appuyer sur p pour reprendre le jeu." << '\n';
+            std::cout << "PAUSE" << '\n';
         }
         else{
-            std::cout << "                                                              " << '\n';
+            std::cout << "               " << '\n';
         }
         
         
