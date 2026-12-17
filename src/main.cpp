@@ -236,7 +236,6 @@ int main()
             std::cout << "Le score du snake est de : " << s1.score << '\n';
         }
     terminal_ctrl::restore_default_attributes();
-    // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
 
 }
