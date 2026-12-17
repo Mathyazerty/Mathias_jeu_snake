@@ -35,8 +35,13 @@ Pour cela, les touches sont converties en une valeur de type 'Direction', utilis
 ### Bouton pause
 L'utilisateur a la possibilité de mettre son jeu en pause en utilisant la touche p qui va afficher un message pour lui dire si il est en pause ou non.
 
-## Vitesse augmentant graduellement
+### Vitesse augmentant graduellement
 Dès que le score va augmenter le jeu va s'accèlérer, jusqu'à atteindre une vitesse maximale de 40.
+
+## Amélioration suggérée : 
+
+Sur le rendu dans le terminal, par exemple la grilles n'a pas l'air de faire la meme taille en width et height.
+
 
 
 ## Difficultés rencontrées et solutions
