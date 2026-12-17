@@ -15,12 +15,12 @@ Pour compiler et exécuter le projet il faut:
 
 Le projet est organisé en plusieurs fichiers afin de séparer les différentes responsabilités :
 
-| 'position.hpp' | Définit la structure 'Position', qui contient les coordonnées x et y. |
-| 'grille.hpp' | Gère les dimensions du plateau et la détection des murs. |
-| 'snake.hpp' | Contient la structure du serpent, son corps, sa direction, son score et ses déplacements. |
-| 'random.hpp' / 'random.cpp' | Gèrent la génération de nombres aléatoires pour la disposition de la nourriture. |
-| 'main.cpp' | Contient le menu, les choix du joueur, la génération de nourriture, la boucle de jeu, l'affichage et la gestion des collisions. |
-| 'CMakeLists.txt' | Configure la compilation du projet et récupère automatiquement 'terminal_ctrl'. |
+| 'position.hpp' | Définit la structure 'Position', qui contient les coordonnées x et y. <br>
+| 'grille.hpp' | Gère les dimensions du plateau et la détection des murs. <br>
+| 'snake.hpp' | Contient la structure du serpent, son corps, sa direction, son score et ses déplacements. <br>
+| 'random.hpp' / 'random.cpp' | Gèrent la génération de nombres aléatoires pour la disposition de la nourriture. <br>
+| 'main.cpp' | Contient le menu, les choix du joueur, la génération de nourriture, la boucle de jeu, l'affichage et la gestion des collisions. <br>
+| 'CMakeLists.txt' | Configure la compilation du projet et récupère automatiquement 'terminal_ctrl'.<br>
 
 
 ## Amélioration réalisée : 
@@ -66,7 +66,7 @@ La gestion des touches a nécessité de comprendre le fonctionnement de 'get_key
 
 Il a fallu convertir les touches reçues en valeurs de type 'Direction', tout en séparant le choix du mode de contrôle de la lecture des touches pendant la partie.
 
-## 8. Autres difficultés rencontrées
+## Autres difficultés rencontrées
 
 D'autres problèmes ont été rencontrés pendant le développement :
 
