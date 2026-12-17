@@ -23,13 +23,18 @@ Le projet est organisé en plusieurs fichiers afin de séparer les différentes 
 | 'CMakeLists.txt' | Configure la compilation du projet et récupère automatiquement 'terminal_ctrl'. |
 
 
-## Amélioration réalisée : contrôles personnalisables
+## Amélioration réalisée : 
+### contrôles personnalisables
 
 Une amélioration ajoutée au projet est la possibilité de choisir son mode de contrôle avant de commencer une partie.
 
 Le joueur peut ainsi utiliser les flèches directionnelles, WASD ou ZQSD selon ses préférences.
 
 Pour cela, les touches sont converties en une valeur de type 'Direction', utilisée ensuite par le serpent pour déterminer son déplacement.
+
+### Bouton pause
+L'utilisateur a la possibilité de mettre son jeu en pause en utilisant la touche p qui va afficher un message pour lui dire si il est en pause ou non.
+
 
 ## Difficultés rencontrées et solutions
 

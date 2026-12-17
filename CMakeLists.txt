@@ -15,8 +15,6 @@ FetchContent_Declare(
 
 # Clone terminal_ctrl puis ajoute son CMakeLists.txt au projet
 FetchContent_MakeAvailable(terminal_ctrl)
-
-add_executable(helloImac src/helloImac.cpp)
 add_executable(main src/main.cpp src/random.cpp)
 target_compile_features(main PRIVATE cxx_std_20)
 

@@ -115,9 +115,7 @@ int main()
     
 
 
-    terminal_ctrl::clear_screen();
-    terminal_ctrl::RawModeGuard raw_mode {};
-    terminal_ctrl::save_default_attributes();
+    
 
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
@@ -138,17 +136,27 @@ int main()
     } while (choixtouches < 1 || choixtouches > 3);
     std::cout << "Choix invalide, veuillez choisir un chiffre entre 1 et 3" << '\n';
 
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::RawModeGuard raw_mode {};
+    terminal_ctrl::save_default_attributes();
+
     Position ancienneQueue = s1.body[s1.body.size() - 1];
     Position food = spawn_food(g1, s1);
     
  
     bool gameOver{false};
+    bool pause{false};
     while (gameOver == false)
     {
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 gameOver = true;
             }
+             if (*key == terminal_ctrl::KeyCode::KEY_p) {
+                pause = !pause;
+            
+            }
+           
             else{
                 
                 if (choixtouches == 1)
@@ -198,36 +206,43 @@ int main()
                 }
             }
         }
+        if (!pause){   
+            if (s1.body[0].x == food.x && s1.body[0].y == food.y)
+            {
+            s1.score += 1;
+            s1.body.push_back(ancienneQueue);
+            food = spawn_food(g1, s1);
+            }
         
-        if (s1.body[0].x == food.x && s1.body[0].y == food.y)
-        {
-        s1.score += 1;
-        s1.body.push_back(ancienneQueue);
-        food = spawn_food(g1, s1);
-        }
-    
-        moveSnake(s1);
-        
-        terminal_ctrl::set_cursor_position(1, 1);
-        draw(g1, s1, food);
+            moveSnake(s1);
 
-        //verification si le snake est mort ou vivant
-        if (g1.murOuPas(s1.body[0]))
-        {
-            gameOver = true;
-        }
-        for (auto i = s1.body.size(); i > 1; --i)
-        {
-            if (s1.body[0].x == s1.body[i - 1].x && s1.body[0].y == s1.body[i - 1].y)
+            if (g1.murOuPas(s1.body[0]))
             {
                 gameOver = true;
             }
-        }
+            for (auto i = s1.body.size(); i > 1; --i)
+            {
+                if (s1.body[0].x == s1.body[i - 1].x && s1.body[0].y == s1.body[i - 1].y)
+                {
+                    gameOver = true;
+                }
+            }
+            
 
+        }
         
         
+        terminal_ctrl::set_cursor_position(1, 1);
+        draw(g1, s1, food);
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
-    
+        if (pause)
+        {
+            std::cout << "Jeu en pause, appuyer sur p pour reprendre le jeu." << '\n';
+        }
+        else{
+            std::cout << "                                                              " << '\n';
+        }
+        
         
     }
     if (gameOver == true)
